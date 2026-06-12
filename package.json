@@ -1,0 +1,40 @@
+{
+	"name": "opencode-hashline",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Hashline patch language plugin for OpenCode — compact, line-anchored, tag-verified file edits",
+	"license": "MIT",
+	"author": "debugtalk",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/debugtalk/opencode-hashline.git"
+	},
+	"keywords": [
+		"opencode",
+		"opencode-plugin",
+		"hashline",
+		"patch",
+		"edit",
+		"llm"
+	],
+	"main": "src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./plugin": "./src/plugin.ts",
+		"./core/types": "./src/core/types.ts"
+	},
+	"files": [
+		"src"
+	],
+	"scripts": {
+		"check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"diff": "^7.0.0",
+		"lru-cache": "^11.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"typescript": "^5.7.0"
+	}
+}
