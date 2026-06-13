@@ -1,8 +1,6 @@
-Ported from [oh-my-pi](https://github.com/anomalyco/oh-my-pi).
-
 # opencode-hashline
 
-Hashline patch language plugin for [OpenCode](https://opencode.ai) — compact, line-anchored, tag-verified file edits.
+Hashline patch language plugin for [OpenCode](https://opencode.ai) — compact, line-anchored, tag-verified file edits. Ported from [oh-my-pi](https://github.com/anomalyco/oh-my-pi).
 
 Instead of exact-string matching (which forces models to re-type old content and risks drift), hashline uses **line-number anchors** combined with **content-hash tags** so every edit is validated against the exact file snapshot the model saw.
 
@@ -83,4 +81,4 @@ import { Patch, Patcher, NodeFilesystem, InMemorySnapshotStore } from "opencode-
 
 ## License
 
-MIT. Derived from [oh-my-pi](https://github.com/can1357/oh-my-pi)'s hashline package.
+MIT.
