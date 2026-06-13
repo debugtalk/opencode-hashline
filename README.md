@@ -1,3 +1,5 @@
+Ported from [oh-my-pi](https://github.com/anomalyco/oh-my-pi).
+
 # opencode-hashline
 
 Hashline patch language plugin for [OpenCode](https://opencode.ai) — compact, line-anchored, tag-verified file edits.
