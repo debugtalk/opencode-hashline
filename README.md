@@ -9,18 +9,30 @@ Instead of exact-string matching (which forces models to re-type old content and
 ## Installation
 
 ```bash
-npm install @debugtalk/opencode-hashline --save-dev
+opencode plugin @debugtalk/opencode-hashline
 ```
 
-Add to `opencode.json`:
+Install globally:
 
-```json
-{
-	"plugin": ["@debugtalk/opencode-hashline"]
-}
+```bash
+opencode plugin @debugtalk/opencode-hashline --global
 ```
 
 Restart OpenCode. No build step — OpenCode loads the TypeScript plugin entry directly.
+
+### Upgrade
+
+```bash
+opencode plugin @debugtalk/opencode-hashline --force
+```
+
+### Verify
+
+```bash
+grep "opencode-hashline" ~/.local/share/opencode/log/opencode.log
+```
+
+`opencode-hashline plugin loaded` → success.
 
 ## How It Works
 
