@@ -40,6 +40,14 @@ opencode plugin @debugtalk/opencode-hashline
 
 安装后**重启 OpenCode** 即可生效。
 
+### 升级
+
+```bash
+opencode plugin @debugtalk/opencode-hashline --force
+```
+
+`--force` 会覆盖已缓存的旧版本，然后重启 OpenCode。
+
 ### 安装做了什么
 
 1. 插件包下载到 `~/.cache/opencode/packages/@debugtalk/opencode-hashline/`
