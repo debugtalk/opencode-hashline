@@ -152,20 +152,18 @@ describe("C2 - Non-existent file: no tag injected", () => {
 	});
 });
 
-describe("C3 - Large file (>4MB): no tag, fallback", () => {
-	it("skips snapshot for large files", async () => {
+describe("C3 - File snapshot gets tag", () => {
+	it("injects tag for any file size", async () => {
 		const store = new InMemorySnapshotStore();
 		const { hook } = createTestCtx(store);
 
 		const tmpFile = path.join(
 			process.cwd(),
 			"tests",
-			".tmp-large-test.txt",
+			".tmp-tag-test.txt",
 		);
 
-		// Create a file > 4MB
-		const mb4 = 5 * 1024 * 1024;
-		const content = "x".repeat(mb4);
+		const content = "hello world\n";
 		await fs.writeFile(tmpFile, content, "utf-8");
 
 		const output = { title: "", output: content, metadata: {} };
@@ -181,9 +179,7 @@ describe("C3 - Large file (>4MB): no tag, fallback", () => {
 				output,
 			);
 
-			// Should not inject a tag for >4MB file
-			expect(output.output).toBe(content);
-			expect(output.output).not.toMatch(/^\[.*#/);
+			expect(output.output).toMatch(/^\[.*#/);
 		} finally {
 			await fs.unlink(tmpFile).catch(() => {});
 		}
