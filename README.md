@@ -1,8 +1,8 @@
 # @debugtalk/opencode-hashline
 
-Hashline patch language plugin for [OpenCode](https://opencode.ai) — compact, line-anchored, tag-verified file edits. Ported from [oh-my-pi](https://github.com/anomalyco/oh-my-pi).
+OpenCode plugin adapter for [hashline](https://github.com/anomalyco/oh-my-pi) — compact, line-anchored, tag-verified file edits. Powered by [`@oh-my-pi/hashline`](https://github.com/anomalyco/oh-my-pi).
 
-Instead of exact-string matching (which forces models to re-type old content and risks drift), hashline uses **line-number anchors** combined with **content-hash tags** so every edit is validated against the exact file snapshot the model saw.
+Instead of exact-string matching (which forces models to re-type old content and risks drift), hashline uses **line-number anchors** combined with **content-hash tags** so every edit is validated against the exact file snapshot the model saw. This plugin wraps the hashline engine as an OpenCode `edit` tool override and snapshot injection hook.
 
 > **Package name:** Published as [`@debugtalk/opencode-hashline`](https://www.npmjs.com/package/@debugtalk/opencode-hashline) on npm. The unscoped name `opencode-hashline` is used by a different package on the public registry.
 
