@@ -1,4 +1,4 @@
-import { tool, type ToolContext, type ToolDefinition } from "./opencode-plugin";
+import { tool, type ToolContext, type ToolDefinition } from "@opencode-ai/plugin";
 import promptText from "@oh-my-pi/hashline/prompt.md" with { type: "text" };
 import { Patch, Patcher, NodeFilesystem, MismatchError, type InMemorySnapshotStore } from "@oh-my-pi/hashline";
 import { recordFileSnapshot } from "./read-snapshot";

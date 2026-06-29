@@ -42,11 +42,11 @@ Keep `src/plugin.ts` and the current npm package exactly as they are. OpenCode u
 
 - Native override of the built-in `edit` tool.
 - Automatic `[path#TAG]` injection on `read` output.
-- No extra configuration beyond `"plugin": ["opencode-hashline"]`.
+- No extra configuration beyond `"plugin": ["@debugtalk/opencode-hashline"]`.
 
-### 2. Extract/keep `src/core/` runtime-agnostic
+### 2. Keep the hashline core reusable
 
-`src/core/` is already free of agent runtime and filesystem assumptions (except `NodeFilesystem`). It should stay that way so it can be imported by both the OpenCode plugin and an MCP server.
+The hashline core (`Patch`, `Patcher`, `InMemorySnapshotStore`, …) lives in **`@oh-my-pi/hashline`** and is already free of agent runtime and filesystem assumptions. As an npm dependency, it can be imported by both the OpenCode plugin and any future MCP server.
 
 ### 3. Add an MCP server wrapper
 
@@ -87,7 +87,7 @@ codex-plugin/
 The `SKILL.md` should explain:
 
 - How to read files and observe the current tag (or instruct the model to re-read before editing).
-- The hashline syntax: `replace N..M:`, `insert after N:`, `delete N..M`, etc.
+- The hashline syntax: `SWAP N.=M:`, `INS.POST N:`, `DEL N.=M`, etc.
 - That it should call `hashline_apply` instead of the built-in `edit` tool.
 
 ### 5. Accept the differences
@@ -105,7 +105,7 @@ The `SKILL.md` should explain:
 
 - **Do not try to make one npm package load in all three runtimes.** The plugin loading mechanisms are fundamentally incompatible.
 - **Do not try to override Claude/Codex built-in `edit` through a plugin.** Neither platform exposes that capability.
-- **Do not move agent-specific code into `src/core/`**. Keep the core pure and reusable.
+- **Keep the adapter layer thin.** The core engine lives in `@oh-my-pi/hashline` — keep it pure and reusable.
 
 ---
 

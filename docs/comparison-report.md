@@ -11,6 +11,9 @@
 | Bun | 1.3.14 |
 | @oh-my-pi/hashline | npm dependency (vendored core removed) |
 | 测试命令 | `bun test tests/comparison.test.ts` |
+| 测试对象 | hashline **核心库** (`@oh-my-pi/hashline`) — 直接测试 Patch/Patcher/SnapshotStore，非 plugin adapter |
+
+> **说明**：对比测试直接调用 hashline 核心库。在 OpenCode 中实际运行时，plugin adapter（`src/tool-edit.ts`）的错误处理更保守：遇到 MismatchError 直接返回 "re-read and retry"，不尝试 3-way merge 恢复。T4（漂移检测）和 T8（伪造 TAG）在 adapter 中同样有效；T5（3-way merge）仅存在于核心库层面。
 
 ## 测试方案
 

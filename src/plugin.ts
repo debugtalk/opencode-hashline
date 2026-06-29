@@ -1,5 +1,5 @@
-import type { Plugin, PluginInput } from "./opencode-plugin";
-import { tool } from "./opencode-plugin";
+import type { Plugin, PluginInput } from "@opencode-ai/plugin";
+import { tool } from "@opencode-ai/plugin";
 import { createHashlineEditTool } from "./tool-edit";
 import { createReadHook } from "./hook-read";
 import { createSnapshotStore } from "./store";

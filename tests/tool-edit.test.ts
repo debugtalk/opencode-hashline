@@ -2,7 +2,7 @@ import { describe, it, expect } from "bun:test";
 import * as path from "node:path";
 import { createHashlineEditTool } from "../src/tool-edit";
 import { createSnapshotStore } from "../src/store";
-import type { ToolContext } from "../src/opencode-plugin";
+import type { ToolContext } from "@opencode-ai/plugin";
 import { InMemorySnapshotStore, computeFileHash } from "@oh-my-pi/hashline";
 import * as fs from "node:fs/promises";
 
@@ -20,6 +20,7 @@ function makeCtx(worktree?: string): ToolContext {
 		worktree: cwd,
 		abort: new AbortController().signal,
 		metadata: () => {},
+		ask: async () => {},
 	};
 }
 

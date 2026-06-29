@@ -17,7 +17,7 @@
 - **Format v2 syntax** — `SWAP`/`DEL`/`INS.PRE`/`INS.POST`/`INS.HEAD`/`INS.TAIL`/`REM`/`MV` with `.=` range separator
 - **Test suite** — 63 tests across 8 files: core patch/format/tag/recovery, hook, tool-edit, workflow
 - **Comparison test suite** — T1-T8 scenarios quantifying hashline vs builtin edit in token efficiency, drift detection, recovery, and safety
-- `docs/test-design.md` — 32-scenario test matrix
+- `docs/test-design.md` — 31-scenario test matrix
 - `docs/comparison-report.md` — quantitative comparison report
 - `docs/publish.md` — npm publish instructions
 

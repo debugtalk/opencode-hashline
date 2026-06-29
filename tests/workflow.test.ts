@@ -3,7 +3,7 @@ import * as path from "node:path";
 import * as fs from "node:fs/promises";
 import { createHashlineEditTool } from "../src/tool-edit";
 import { InMemorySnapshotStore, computeFileHash } from "@oh-my-pi/hashline";
-import type { ToolContext } from "../src/opencode-plugin";
+import type { ToolContext } from "@opencode-ai/plugin";
 import {
 	createCtx,
 	recordSnapshot,
@@ -29,6 +29,7 @@ function makeCtx(worktree?: string): ToolContext {
 		worktree: cwd,
 		abort: new AbortController().signal,
 		metadata: () => {},
+		ask: async () => {},
 	};
 }
 
