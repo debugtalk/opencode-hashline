@@ -70,7 +70,7 @@ describe("G2 - BOM files preserved", () => {
 });
 
 describe("G3 - Trailing newline handling", () => {
-	it("deleting last content line does not leave orphan newline", async () => {
+	it("replacing last content line preserves trailing newline", async () => {
 		const content = "a\nb\nc\n";
 		const ctx = createCtx({ "test.ts": content });
 		const tag = recordSnapshot(ctx, "test.ts");
@@ -84,7 +84,7 @@ describe("G3 - Trailing newline handling", () => {
 		expect(result.sections[0].after).toBe("a\nb\nc-edited\n");
 	});
 
-	it("delete last real line in trailing-newline file", async () => {
+	it("replacing last line in trailing-newline file works", async () => {
 		const content = "x\ny\nz\n";
 		const ctx = createCtx({ "test.ts": content });
 		const tag = recordSnapshot(ctx, "test.ts");

@@ -135,25 +135,6 @@ describe("B4 - Chained edits: new tag enables next edit", () => {
 });
 
 describe("B5 - Missing tag rejects", () => {
-	it("rejects header without #TAG suffix", async () => {
-		const content = makeFile(["a", "b"]);
-		const ctx = createCtx({ "test.ts": content });
-		// Not recording a snapshot to isolate the missing-tag path —
-		// the parser still accepts [path] without #TAG,
-		// but the patcher's assertSectionHashPresent will reject it.
-		const tag = recordSnapshot(ctx, "test.ts");
-
-		// This test uses a valid header since the tagless path
-		// is handled differently. Let's test the empty hash path.
-		const input = [
-			formatHeader("test.ts", tag),
-			formatDelete(1),
-		].join("\n");
-
-		const result = await parseAndApply(ctx, input);
-		expect(result.sections[0].op).toBe("update");
-	});
-
 	it("rejects when tag is empty in the section", async () => {
 		// The tokenizer requires either PATH or PATH#TAG.
 		// [test.ts] alone would be a valid header with no fileHash.

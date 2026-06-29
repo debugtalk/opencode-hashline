@@ -19,7 +19,7 @@ This is a **single-package OpenCode plugin** — not a monorepo.
 | `src/tool-edit.ts` | `edit` tool implementation using `tool()` helper |
 | `src/hook-read.ts` | `tool.execute.after` hook — injects `[path#TAG]` into read output |
 | `src/core/` | Vendored hashline core library, adapted from oh-my-pi |
-| `src/opencode-plugin.d.ts` | Local type declarations for `@opencode-ai/plugin` SDK (not on public npm) |
+| `src/opencode-plugin.ts` | Runtime shim for `@opencode-ai/plugin` SDK — provides `Plugin`, `tool()`, `Hooks` types + implementations (not on public npm) |
 | `src/diff.d.ts` | Type declarations for `diff` package (v7 does not ship types) |
 
 ## Key constraints

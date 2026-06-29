@@ -2,7 +2,6 @@ import { InMemoryFilesystem } from "../src/core/fs";
 import { Patch } from "../src/core/input";
 import { Patcher } from "../src/core/patcher";
 import { InMemorySnapshotStore } from "../src/core/snapshots";
-import { computeFileHash } from "../src/core/format";
 import { normalizeToLF, stripBom } from "../src/core/normalize";
 
 export interface TestContext {
@@ -35,17 +34,13 @@ export function recordSnapshot(
 	return ctx.store.record(canonical, normalized);
 }
 
-export function readTag(content: string): string {
-	return computeFileHash(content);
+export function makeFile(lines: string[]): string {
+	return lines.join("\n");
 }
 
 export function parseAndApply(ctx: TestContext, input: string) {
 	const patch = Patch.parse(input, { cwd: process.cwd() });
 	return ctx.patcher.apply(patch);
-}
-
-export function makeFile(lines: string[]): string {
-	return lines.join("\n");
 }
 
 export function formatHeader(filePath: string, tag: string): string {
