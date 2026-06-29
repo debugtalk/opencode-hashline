@@ -20,7 +20,7 @@ export const opencodeHashlinePlugin: Plugin = async (input: PluginInput) => {
 			body: {
 				service: "opencode-hashline",
 				level: "info",
-				message: "Plugin loaded — edit tool overridden, read hook registered",
+				message: "opencode-hashline plugin loaded — edit tool overridden, read hook registered",
 			},
 		});
 	} catch {

@@ -64,28 +64,13 @@ npm install @debugtalk/opencode-hashline --save-dev
 
 ### 验证安装
 
-重启 OpenCode 后，有以下几种方法确认插件已生效：
-
-**方法一：查看日志（最可靠）**
+重启 OpenCode 后，查看日志确认插件是否加载成功：
 
 ```bash
 grep "opencode-hashline" ~/.local/share/opencode/log/opencode.log
 ```
 
-- 看到 `Plugin loaded` → 加载成功
-- 看到 `failed to load plugin` 错误 → 加载失败，检查插件版本
-- 无任何输出 → 插件未被安装或配置
-
-**方法二：观察编辑行为变化**
-
-在 OpenCode 会话中，让 AI 读取一个文件并修改其中一行。如果插件生效，AI 会使用 `[path#TAG] SWAP N.=M:` 格式进行编辑，而非传统的 `oldString → newString` 精确字符串匹配。
-
-**方法三：检查全局配置**
-
-确认 `~/.config/opencode/opencode.json`（或项目 `.opencode/opencode.json`）中包含：
-
-```json
-{ "plugin": ["@debugtalk/opencode-hashline"] }
-```
+- 看到 `opencode-hashline plugin loaded` → 加载成功
+- 看到 `failed to load plugin.*opencode-hashline` → 加载失败
 
 > **说明**：hashline 的 `[path#TAG]` 标记注入到发给 LLM 的工具输出中，用于确保编辑基于最新文件快照。用户界面不会直接展示 TAG，AI 会自动使用它构造编辑指令。
