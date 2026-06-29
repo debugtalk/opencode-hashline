@@ -1,5 +1,3 @@
-import type { z } from "zod";
-
 export type Plugin = (input: PluginInput, options?: PluginOptions) => Promise<Hooks>;
 
 export type PluginInput = {
@@ -30,16 +28,19 @@ export type ToolResult = string | {
 	metadata?: Record<string, unknown>;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type ToolArgsShape = Record<string, any>;
+
 export type ToolDefinition = {
 	description: string;
-	args: z.ZodRawShape;
+	args: ToolArgsShape;
 	execute(args: Record<string, unknown>, context: ToolContext): Promise<ToolResult>;
 };
 
-export function tool<Args extends z.ZodRawShape>(input: {
+export function tool<Args extends ToolArgsShape>(input: {
 	description: string;
 	args: Args;
-	execute(args: z.infer<z.ZodObject<Args>>, context: ToolContext): Promise<ToolResult>;
+	execute(args: Record<string, unknown>, context: ToolContext): Promise<ToolResult>;
 }): ToolDefinition {
 	return input as unknown as ToolDefinition;
 }
