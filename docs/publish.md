@@ -2,9 +2,7 @@
 
 ## 包名
 
-公网 [npmjs.com](https://www.npmjs.com/) 上 **`opencode-hashline` 已被他人占用**（非本仓库）。本仓库发布为：
-
-**`@debugtalk/opencode-hashline`**
+本仓库在 [npmjs.com](https://www.npmjs.com/) 上发布为：**`@debugtalk/opencode-hashline`**
 
 `package.json` 中已设置：
 
@@ -34,10 +32,36 @@ npm publish --registry https://registry.npmjs.org --otp=XXXXXX
 
 ## 用户安装
 
+通过 `opencode plugin` 命令一键安装（会自动下载插件包并写入配置）：
+
+```bash
+opencode plugin @debugtalk/opencode-hashline
+```
+
+安装后**重启 OpenCode** 即可生效。
+
+### 安装做了什么
+
+1. 插件包下载到 `~/.cache/opencode/packages/@debugtalk/opencode-hashline/`
+2. 插件声明写入 `opencode.json`（项目级 `.opencode/opencode.json` 或全局 `~/.config/opencode/opencode.json`）：
+   ```json
+   { "plugin": ["@debugtalk/opencode-hashline"] }
+   ```
+
+### 手动安装（不推荐）
+
+如果无法使用 `opencode plugin`，也可手动操作：
+
 ```bash
 npm install @debugtalk/opencode-hashline --save-dev
 ```
 
+然后在 `opencode.json` 中手动添加：
+
 ```json
 { "plugin": ["@debugtalk/opencode-hashline"] }
 ```
+
+### 验证安装
+
+重启 OpenCode 后，使用 `read` 工具读取文件，输出首行应包含 `[path/file.ts#XXXX]` 格式的内容哈希 tag，即表示 hashline 已生效。

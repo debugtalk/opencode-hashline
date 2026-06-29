@@ -10,7 +10,7 @@ function getStore() {
 	return store;
 }
 
-export const hashlineEditTool = createHashlineEditTool(getStore);
+const hashlineEditTool = createHashlineEditTool(getStore);
 
 export const opencodeHashlinePlugin: Plugin = async (input: PluginInput) => {
 	return {
