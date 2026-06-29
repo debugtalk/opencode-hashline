@@ -48,28 +48,28 @@ export function formatHeader(filePath: string, tag: string): string {
 }
 
 export function formatReplace(start: number, end: number, body: string[]): string {
-	const rangeLine = `replace ${start}..${end}:`;
+	const rangeLine = `SWAP ${start}.=${end}:`;
 	return [rangeLine, ...body.map((b) => `+${b}`)].join("\n");
 }
 
 export function formatDelete(start: number, end?: number): string {
 	return end !== undefined && end !== start
-		? `delete ${start}..${end}`
-		: `delete ${start}`;
+		? `DEL ${start}.=${end}`
+		: `DEL ${start}`;
 }
 
 export function formatInsertBefore(line: number, body: string[]): string {
-	return [`insert before ${line}:`, ...body.map((b) => `+${b}`)].join("\n");
+	return [`INS.PRE ${line}:`, ...body.map((b) => `+${b}`)].join("\n");
 }
 
 export function formatInsertAfter(line: number, body: string[]): string {
-	return [`insert after ${line}:`, ...body.map((b) => `+${b}`)].join("\n");
+	return [`INS.POST ${line}:`, ...body.map((b) => `+${b}`)].join("\n");
 }
 
 export function formatInsertHead(body: string[]): string {
-	return [`insert head:`, ...body.map((b) => `+${b}`)].join("\n");
+	return [`INS.HEAD:`, ...body.map((b) => `+${b}`)].join("\n");
 }
 
 export function formatInsertTail(body: string[]): string {
-	return [`insert tail:`, ...body.map((b) => `+${b}`)].join("\n");
+	return [`INS.TAIL:`, ...body.map((b) => `+${b}`)].join("\n");
 }

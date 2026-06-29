@@ -27,7 +27,7 @@ This is a **single-package OpenCode plugin** — not a monorepo.
 - **Zero Bun dependencies** — original oh-my-pi hashline used `Bun.hash.xxHash32`, `Bun.file()`, `Bun.write()`. Replaced with `node:crypto` SHA-256 and `node:fs/promises`.
 - **`@opencode-ai/plugin` is NOT installable** — it's on a private registry (`bnpm.byted.org`). The local `src/opencode-plugin.d.ts` mirrors its `Plugin`, `tool()`, `Hooks` types. Do NOT add it as a dependency.
 - **The plugin overrides the built-in `edit` tool** — registered as `edit` in the hooks `tool` map. This is intentional: OpenCode custom tools with the same name as built-in tools take precedence.
-- **`replace block N:` is not supported** — tree-sitter block resolution requires Rust native bindings (`pi-natives`). The core block resolver seam accepts an optional resolver; we don't wire one.
+- **`SWAP.BLK N:` is not supported** — tree-sitter block resolution requires Rust native bindings (`pi-natives`). The core block resolver seam accepts an optional resolver; we don't wire one.
 - **`src/core/` is vendored** — if you need to fix a hashline bug, prefer fixing it upstream in oh-my-pi's `packages/hashline/` and re-vendoring, rather than diverging.
 
 ## TypeScript quirks

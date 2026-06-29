@@ -40,7 +40,7 @@ describe("Edit tool: basic operations", () => {
 		try {
 			const result = await tool.execute(
 				{
-					input: `[${tmpFile}#${tag}]\nreplace 2..2:\n+LINE 2 EDITED`,
+					input: `[${tmpFile}#${tag}]\nSWAP 2.=2:\n+LINE 2 EDITED`,
 				},
 				makeCtx(),
 			);
@@ -75,7 +75,7 @@ describe("Edit tool: basic operations", () => {
 		try {
 			const result = await tool.execute(
 				{
-					input: `[${tmpFile}#${tag}]\nreplace 3..3:\n+c-edited`,
+					input: `[${tmpFile}#${tag}]\nSWAP 3.=3:\n+c-edited`,
 				},
 				makeCtx(),
 			);
@@ -111,7 +111,7 @@ describe("Edit tool: basic operations", () => {
 		try {
 			const result = await tool.execute(
 				{
-					input: `[${tmpFile}#${tag}]\nreplace 1..1:\n+updated`,
+					input: `[${tmpFile}#${tag}]\nSWAP 1.=1:\n+updated`,
 				},
 				makeCtx(),
 			);
@@ -138,7 +138,7 @@ describe("Edit tool: error handling", () => {
 		try {
 			const result = await tool.execute(
 				{
-					input: `[${tmpFile}#${tag}]\nreplace 100..100:\n+x`,
+					input: `[${tmpFile}#${tag}]\nSWAP 100.=100:\n+x`,
 				},
 				makeCtx(),
 			);
@@ -178,7 +178,7 @@ describe("Edit tool: error handling", () => {
 		try {
 			const result = await tool.execute(
 				{
-					input: `[${tmpFile}#${tag}]\nreplace 1..1:\n-const x = 1;\n+const x = 2;`,
+					input: `[${tmpFile}#${tag}]\nSWAP 1.=1:\n-const x = 1;\n+const x = 2;`,
 				},
 				makeCtx(),
 			);
@@ -205,7 +205,7 @@ describe("Edit tool: chained edits", () => {
 		try {
 			// First edit
 			const r1 = await tool.execute(
-				{ input: `[${tmpFile}#${tag1}]\nreplace 1..1:\n+A` },
+				{ input: `[${tmpFile}#${tag1}]\nSWAP 1.=1:\n+A` },
 				makeCtx(),
 			);
 			expect(typeof r1).toBe("string");
@@ -217,7 +217,7 @@ describe("Edit tool: chained edits", () => {
 
 			// Second edit
 			const r2 = await tool.execute(
-				{ input: `[${tmpFile}#${tag2}]\nreplace 3..3:\n+C` },
+				{ input: `[${tmpFile}#${tag2}]\nSWAP 3.=3:\n+C` },
 				makeCtx(),
 			);
 			expect(typeof r2).toBe("string");

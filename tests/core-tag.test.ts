@@ -143,7 +143,7 @@ describe("B5 - Missing tag rejects", () => {
 		const ctx = createCtx({ "test.ts": content });
 
 		await expect(
-			parseAndApply(ctx, "[test.ts]\ndelete 1"),
+			parseAndApply(ctx, "[test.ts]\nDEL 1"),
 		).rejects.toThrow(/snapshot tag|tag/i);
 	});
 });

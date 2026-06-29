@@ -10,3 +10,8 @@
 - Core hashline library adapted from oh-my-pi (Node.js compatible, zero Bun dependencies)
 - `InMemorySnapshotStore` for session-level tag caching
 - 3-way merge recovery for stale-tag edits
+- Re-vendored core from oh-my-pi (format v2) — `replace`→`SWAP`, `delete`→`DEL`, `insert`→`INS.PRE/POST/HEAD/TAIL`, `..`→`.=`
+- New file-level ops: `REM` (delete file), `MV` (move/rename file)
+- Strengthened block-anchor validation, JSX echo protection, delimiter-balance correction
+- Tag-based path recovery for drifted file sections
+- Bun hash/I/O replaced with `node:crypto` + `node:fs/promises`

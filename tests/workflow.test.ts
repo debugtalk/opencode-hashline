@@ -54,7 +54,7 @@ describe("H1 - Chained refactoring: 3 rounds of read→edit→edit", () => {
 		try {
 			// Round 1: replace console.log with return
 			const r1 = await tool.execute(
-				{ input: `[${tmpFile}#${tag}]\nreplace 3..3:\n+  return msg;` },
+				{ input: `[${tmpFile}#${tag}]\nSWAP 3.=3:\n+  return msg;` },
 				makeCtx(),
 			);
 			expect(typeof r1).toBe("string");
@@ -65,7 +65,7 @@ describe("H1 - Chained refactoring: 3 rounds of read→edit→edit", () => {
 
 			// Round 2: insert type annotation
 			const r2 = await tool.execute(
-				{ input: `[${tmpFile}#${tag}]\nreplace 1..1:\n+function greet(name: string): string {` },
+				{ input: `[${tmpFile}#${tag}]\nSWAP 1.=1:\n+function greet(name: string): string {` },
 				makeCtx(),
 			);
 			expect(typeof r2).toBe("string");
@@ -76,7 +76,7 @@ describe("H1 - Chained refactoring: 3 rounds of read→edit→edit", () => {
 
 			// Round 3: add JSDoc comment at head
 			const r3 = await tool.execute(
-				{ input: `[${tmpFile}#${tag}]\ninsert head:\n+/** Greets a person by name */` },
+				{ input: `[${tmpFile}#${tag}]\nINS.HEAD:\n+/** Greets a person by name */` },
 				makeCtx(),
 			);
 			expect(typeof r3).toBe("string");
@@ -112,7 +112,7 @@ describe("H2 - Concurrent conflict simulation", () => {
 		// Agent A tries to edit with old tag
 		try {
 			const result = await tool.execute(
-				{ input: `[${tmpFile}#${tagA}]\nreplace 2..2:\n+const y = 3;` },
+				{ input: `[${tmpFile}#${tagA}]\nSWAP 2.=2:\n+const y = 3;` },
 				makeCtx(),
 			);
 
@@ -142,7 +142,7 @@ describe("H2 - Concurrent conflict simulation", () => {
 
 			// Agent A's stale edit is rejected
 			const r1 = await tool.execute(
-				{ input: `[${tmpFile}#${tagA}]\nreplace 1..1:\n+const x = 2;` },
+				{ input: `[${tmpFile}#${tagA}]\nSWAP 1.=1:\n+const x = 2;` },
 				makeCtx(),
 			);
 			expect(r1 as string).toMatch(/mismatch|changed|re-read/i);
@@ -153,7 +153,7 @@ describe("H2 - Concurrent conflict simulation", () => {
 
 			// Now edit with the FRESH tag (not tagA) should succeed
 			const r2 = await tool.execute(
-				{ input: `[${tmpFile}#${newTag}]\nreplace 1..1:\n+const x = 2;` },
+				{ input: `[${tmpFile}#${newTag}]\nSWAP 1.=1:\n+const x = 2;` },
 				makeCtx(),
 			);
 			expect(typeof r2).toBe("string");

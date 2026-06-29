@@ -271,7 +271,7 @@ describe("E2 - Empty insert body rejected", () => {
 
 		const input = [
 			formatHeader("test.ts", tag),
-			"insert after 2:",
+			"INS.POST 2:",
 			"",
 			formatInsertTail(["tail"]),
 		].join("\n");
@@ -288,11 +288,11 @@ describe("E3 - Delete with body rows rejected", () => {
 
 		const input = [
 			formatHeader("test.ts", tag),
-			"delete 2..3",
+			"DEL 2.=3",
 			"+surprise",
 		].join("\n");
 
-		await expect(parseAndApply(ctx, input)).rejects.toThrow(/delete/i);
+		await expect(parseAndApply(ctx, input)).rejects.toThrow(/does not take body|delete/i);
 	});
 });
 
@@ -304,7 +304,7 @@ describe("E4 - Minus rows rejected", () => {
 
 		const input = [
 			formatHeader("test.ts", tag),
-			"replace 1..1:",
+			"SWAP 1.=1:",
 			"-const x = 1;",
 			"+const x = 2;",
 		].join("\n");
