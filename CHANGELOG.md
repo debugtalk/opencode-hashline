@@ -31,7 +31,7 @@
 ### Removed
 
 - **Block resolution** (`SWAP.BLK`) — tree-sitter native bindings not bundled; use `SWAP N.=M:` line ranges instead
-- **Repair mode** — Patcher pool and 3-way merge recovery removed; on drift, re-read and retry
+- **Repair mode** — custom Patcher pool removed; 3-way merge recovery now handled by upstream Patcher's built-in `Recovery` (auto-created, no wiring needed)
 - **`computeTag` export** — no longer exposed from `read-snapshot.ts`
 - **`diff` / `lru-cache` dependencies** — already satisfied by `@oh-my-pi/hashline`
 - **`./core/types` exports subpath** — types now come from `@oh-my-pi/hashline`
