@@ -13,6 +13,20 @@ function getStore() {
 const hashlineEditTool = createHashlineEditTool(getStore);
 
 export const opencodeHashlinePlugin: Plugin = async (input: PluginInput) => {
+	const client = input.client as Record<string, any> | undefined;
+
+	try {
+		await client?.app?.log?.({
+			body: {
+				service: "opencode-hashline",
+				level: "info",
+				message: "Plugin loaded — edit tool overridden, read hook registered",
+			},
+		});
+	} catch {
+		// log is best-effort; don't fail if SDK version differs
+	}
+
 	return {
 		tool: {
 			edit: hashlineEditTool,

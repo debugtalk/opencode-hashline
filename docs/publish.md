@@ -69,11 +69,12 @@ npm install @debugtalk/opencode-hashline --save-dev
 **方法一：查看日志（最可靠）**
 
 ```bash
-grep "failed to load plugin.*opencode-hashline" ~/.local/share/opencode/log/opencode.log
+grep "opencode-hashline" ~/.local/share/opencode/log/opencode.log
 ```
 
-- 无输出 → 插件加载成功
-- 有 `Plugin export is not a function` 错误 → 加载失败，检查插件版本
+- 看到 `Plugin loaded` → 加载成功
+- 看到 `failed to load plugin` 错误 → 加载失败，检查插件版本
+- 无任何输出 → 插件未被安装或配置
 
 **方法二：观察编辑行为变化**
 
