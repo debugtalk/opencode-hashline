@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.1] — 2026-06-29
+
+### Fixed
+
+- **Plugin loading failure** — `hashlineEditTool` object export caused OpenCode's legacy plugin detection to throw `"Plugin export is not a function"`. Removed the public export (internal use only).
+
+### Added
+
+- **Success log** — plugin now emits `opencode-hashline plugin loaded` to OpenCode logs on successful initialization.
+
 ## [0.2.0] — 2026-06-29
 
 ### Added

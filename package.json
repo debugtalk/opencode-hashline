@@ -1,6 +1,6 @@
 {
 	"name": "@debugtalk/opencode-hashline",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"type": "module",
 	"description": "Hashline patch language plugin for OpenCode — compact, line-anchored, tag-verified file edits",
 	"license": "MIT",
