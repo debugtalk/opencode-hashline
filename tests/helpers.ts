@@ -1,8 +1,11 @@
-import { InMemoryFilesystem } from "../src/core/fs";
-import { Patch } from "../src/core/input";
-import { Patcher } from "../src/core/patcher";
-import { InMemorySnapshotStore } from "../src/core/snapshots";
-import { normalizeToLF, stripBom } from "../src/core/normalize";
+import {
+	InMemoryFilesystem,
+	Patch,
+	Patcher,
+	InMemorySnapshotStore,
+	normalizeToLF,
+	stripBom,
+} from "@oh-my-pi/hashline";
 
 export interface TestContext {
 	fs: InMemoryFilesystem;

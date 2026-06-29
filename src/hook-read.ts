@@ -1,6 +1,6 @@
-import type { InMemorySnapshotStore } from "./core/snapshots";
+import type { InMemorySnapshotStore } from "@oh-my-pi/hashline";
+import { formatHashlineHeader } from "@oh-my-pi/hashline";
 import { recordFileSnapshot } from "./read-snapshot";
-import { formatHashlineHeader } from "./core/format";
 
 export interface HookContext {
 	getStore: () => InMemorySnapshotStore;

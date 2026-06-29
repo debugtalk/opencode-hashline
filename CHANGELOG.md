@@ -14,4 +14,9 @@
 - New file-level ops: `REM` (delete file), `MV` (move/rename file)
 - Strengthened block-anchor validation, JSX echo protection, delimiter-balance correction
 - Tag-based path recovery for drifted file sections
-- Bun hash/I/O replaced with `node:crypto` + `node:fs/promises`
+- Bun hash/I/O replaced with `node:crypto` + `node:fs/promises` (superseded: now depends on `@oh-my-pi/hashline`)
+
+### Changed
+
+- **Depend on `@oh-my-pi/hashline`** — removed vendored `src/core/`; this repo is OpenCode adapter only
+- Tests run under **Bun** (`bun vitest run`); `engines.bun >= 1.3.14`

@@ -3,7 +3,8 @@
 ## Commands
 
 ```bash
-tsc --noEmit          # type-check only (no build step)
+tsc --noEmit          # type-check (src + tests)
+bun test tests/       # tests (Bun test runner)
 ```
 
 There is no build step. The package exports raw `.ts` source files directly.
@@ -18,32 +19,32 @@ This is a **single-package OpenCode plugin** — not a monorepo.
 | `src/index.ts` | Barrel — re-exports everything from `plugin.ts` |
 | `src/tool-edit.ts` | `edit` tool implementation using `tool()` helper |
 | `src/hook-read.ts` | `tool.execute.after` hook — injects `[path#TAG]` into read output |
-| `src/core/` | Vendored hashline core library, adapted from oh-my-pi |
+| `src/read-snapshot.ts` | Records file snapshots for read hook (Node `fs` for path resolution) |
 | `src/opencode-plugin.ts` | Runtime shim for `@opencode-ai/plugin` SDK — provides `Plugin`, `tool()`, `Hooks` types + implementations (not on public npm) |
-| `src/diff.d.ts` | Type declarations for `diff` package (v7 does not ship types) |
+
+Hashline **core** (`Patch`, `Patcher`, `InMemorySnapshotStore`, `NodeFilesystem`, …) comes from **`@oh-my-pi/hashline`** — do not vendor `src/core/` again.
 
 ## Key constraints
 
-- **Zero Bun dependencies** — original oh-my-pi hashline used `Bun.hash.xxHash32`, `Bun.file()`, `Bun.write()`. Replaced with `node:crypto` SHA-256 and `node:fs/promises`.
+- **Bun runtime** — `@oh-my-pi/hashline` uses `Bun.file` / `Bun.hash.xxHash32`; OpenCode and tests run under Bun (`bun vitest`, `bun >= 1.3.14`).
 - **`@opencode-ai/plugin` is NOT installable** — it's on a private registry (`bnpm.byted.org`). The local `src/opencode-plugin.d.ts` mirrors its `Plugin`, `tool()`, `Hooks` types. Do NOT add it as a dependency.
 - **The plugin overrides the built-in `edit` tool** — registered as `edit` in the hooks `tool` map. This is intentional: OpenCode custom tools with the same name as built-in tools take precedence.
 - **`SWAP.BLK N:` is not supported** — tree-sitter block resolution requires Rust native bindings (`pi-natives`). The core block resolver seam accepts an optional resolver; we don't wire one.
-- **`src/core/` is vendored** — if you need to fix a hashline bug, prefer fixing it upstream in oh-my-pi's `packages/hashline/` and re-vendoring, rather than diverging.
+- **Upstream hashline** — bugfixes and features go to [oh-my-pi `packages/hashline`](https://github.com/can1357/oh-my-pi); bump `@oh-my-pi/hashline` here.
 
 ## TypeScript quirks
 
-- `.md` imports use `import ... with { type: "text" }`. This requires `"module": "preserve"` in tsconfig.
-- The `diff` package v7 does not ship types — `src/diff.d.ts` provides the subset used by `recovery.ts`.
+- `.md` imports use `import ... with { type: "text" }` from `@oh-my-pi/hashline/prompt.md`. Requires `"module": "preserve"` in tsconfig.
 
 ## Distribution
 
 ```bash
-npm install opencode-hashline --save-dev
+npm install @debugtalk/opencode-hashline --save-dev
 ```
 
 Then in `opencode.json`:
 ```json
-{ "plugin": ["opencode-hashline"] }
+{ "plugin": ["@debugtalk/opencode-hashline"] }
 ```
 
 The plugin is discovered via the `Plugin`-typed named export (`opencodeHashlinePlugin`) — same convention as `@debugtalk/opencode-dap`.

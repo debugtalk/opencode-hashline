@@ -1,84 +1,95 @@
-# opencode-hashline
+# @debugtalk/opencode-hashline
 
 Hashline patch language plugin for [OpenCode](https://opencode.ai) — compact, line-anchored, tag-verified file edits. Ported from [oh-my-pi](https://github.com/anomalyco/oh-my-pi).
 
 Instead of exact-string matching (which forces models to re-type old content and risks drift), hashline uses **line-number anchors** combined with **content-hash tags** so every edit is validated against the exact file snapshot the model saw.
 
+> **Package name:** Published as [`@debugtalk/opencode-hashline`](https://www.npmjs.com/package/@debugtalk/opencode-hashline) on npm. The unscoped name `opencode-hashline` is used by a different package on the public registry.
+
 ## Installation
 
 ```bash
-npm install opencode-hashline --save-dev
+npm install @debugtalk/opencode-hashline --save-dev
 ```
 
 Add to `opencode.json`:
 
 ```json
 {
-	"plugin": ["opencode-hashline"]
+	"plugin": ["@debugtalk/opencode-hashline"]
 }
 ```
 
-That's it. Restart OpenCode.
+Restart OpenCode. No build step — OpenCode loads the TypeScript plugin entry directly.
 
 ## How It Works
 
-The plugin overrides the built-in `edit` tool and injects snapshot tags into `read` output, creating a tamper-proof feedback loop:
+The plugin overrides the built-in `edit` tool and injects snapshot tags into `read` output:
 
-1. **Read** outputs `[path/file.ts#A1B2]` header — the 4-character hex tag is a content hash of the entire file
-2. **Edit** accepts `[path/file.ts#A1B2]` followed by line-anchored operations — the tag validates the file hasn't changed since you read it
-3. If the file drifted (someone else edited it), the edit is **rejected** with a tag mismatch error — re-read and retry
+1. **Read** — output starts with `[path/file.ts#A1B2]` (4-hex content hash of the file)
+2. **Edit** — `[path/file.ts#A1B2]` plus line-anchored ops; tag must match current file content
+3. **Drift** — mismatch rejects the edit (with recovery when possible); re-read and retry
 
-### Edit Syntax
+### Edit syntax (format v2)
 
 ```
 [src/foo.ts#A1B2]
-replace 2..2:
+SWAP 2.=2:
 +    return newValue
 
-insert after 10:
+INS.POST 10:
 +    // new comment
 
-delete 5..7
+DEL 5.=7
 
-insert head:
+INS.HEAD:
 +# SPDX-License-Identifier: MIT
 ```
 
 | Operation | Syntax | Description |
 |-----------|--------|-------------|
-| Replace lines | `replace N..M:` | Replace INCLUSIVE range with body rows |
-| Delete lines | `delete N..M` | Delete range, no body |
-| Insert before | `insert before N:` | Insert body rows before line N |
-| Insert after | `insert after N:` | Insert body rows after line N |
-| Insert head | `insert head:` | Insert at file start |
-| Insert tail | `insert tail:` | Insert at file end |
+| Replace lines | `SWAP N.=M:` | Replace inclusive range `N`..`M` with `+` body rows |
+| Delete lines | `DEL N.=M` or `DEL N` | Delete range; no body |
+| Insert before | `INS.PRE N:` | Insert before line `N` |
+| Insert after | `INS.POST N:` | Insert after line `N` |
+| Insert head | `INS.HEAD:` | Insert at file start |
+| Insert tail | `INS.TAIL:` | Insert at file end |
+| Delete file | `REM` | Remove entire file (section header required) |
+| Move/rename | `MV dest/path` | Move file to `dest/path` |
 
-Body rows are `+TEXT` — the `+` prefix marks literal content. No `-old` rows, no bare context lines. The range does the deleting; the body is the final content.
+Body rows are `+TEXT` only. The range deletes; the body is the **final** content for that range.
 
 ### Rules
 
-- Line numbers reference the **original** file — they don't shift as hunks apply
-- Every applied edit mints a fresh `#TAG` — re-ground on the edit response or a fresh `read`
-- Ranges cover **only** lines that change — stale wide ranges shred everything they span
-- One hunk per range; body is final content, never old+new pairs
-- On a stale-tag rejection or any surprising result: **stop and re-read**
+- Line numbers refer to the **original** file; they do not shift as hunks apply in one patch
+- Every successful edit returns a new `#TAG` — use it for the next edit or re-read
+- Ranges should cover **only** lines that change
+- On stale tag or unexpected result: **stop and re-read**
 
 ## Configuration
 
-No configuration needed. The plugin works out of the box.
+No configuration required.
 
-For advanced use, you can also import the core hashline library directly:
+### Programmatic use (hashline core)
+
+Use the upstream package directly:
 
 ```ts
-import { Patch, Patcher, NodeFilesystem, InMemorySnapshotStore } from "opencode-hashline/core";
+import { Patch, Patcher, NodeFilesystem, InMemorySnapshotStore } from "@oh-my-pi/hashline";
 ```
 
 ## Limitations
 
-- **`replace block N:` not supported** — the tree-sitter block resolver is not bundled. Use line-number ranges instead.
-- **`write` tool not overridden** — use the built-in `write` tool for creating new files. Hashline only edits existing files.
-- **File size limit** — files larger than 4MB don't get snapshot tags (fall back to built-in edit behavior).
+- **`SWAP.BLK N:` not supported** — tree-sitter block resolver is not bundled; use `SWAP N.=M:` line ranges
+- **`write` not overridden** — create new files with the built-in `write` tool
+- **Files > 4MB** — no snapshot tag on read (falls back to built-in edit behavior)
+- **OpenCode only** — this npm package targets the OpenCode plugin runtime; see `docs/cross-platform-plugins.md` for other agents
+
+## Docs
+
+- [Test design](docs/test-design.md)
+- [Comparison vs built-in edit](docs/comparison-report.md)
 
 ## License
 
-MIT.
+MIT

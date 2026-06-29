@@ -1,8 +1,6 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import { InMemorySnapshotStore } from "./core/snapshots";
-import { computeFileHash } from "./core/format";
-import { normalizeToLF, stripBom } from "./core/normalize";
+import { InMemorySnapshotStore, normalizeToLF, stripBom } from "@oh-my-pi/hashline";
 
 const SNAPSHOT_MAX_BYTES = 4 * 1024 * 1024;
 
@@ -24,6 +22,4 @@ export async function recordFileSnapshot(
 	}
 }
 
-export function computeTag(text: string): string {
-	return computeFileHash(text);
-}
+

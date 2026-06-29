@@ -1,9 +1,8 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { createReadHook } from "../src/hook-read";
-import { InMemorySnapshotStore } from "../src/core/snapshots";
-import { computeFileHash } from "../src/core/format";
+import { InMemorySnapshotStore, computeFileHash } from "@oh-my-pi/hashline";
 
 // ═══════════════════════════════════════════════════════════════════
 // C: Read Hook Injection

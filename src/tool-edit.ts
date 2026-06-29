@@ -1,10 +1,6 @@
 import { tool, type ToolContext, type ToolDefinition } from "./opencode-plugin";
-import promptText from "./prompt.md" with { type: "text" };
-import { Patch } from "./core/input";
-import { Patcher } from "./core/patcher";
-import { NodeFilesystem } from "./core/fs";
-import { MismatchError } from "./core/mismatch";
-import type { InMemorySnapshotStore } from "./core/snapshots";
+import promptText from "@oh-my-pi/hashline/prompt.md" with { type: "text" };
+import { Patch, Patcher, NodeFilesystem, MismatchError, type InMemorySnapshotStore } from "@oh-my-pi/hashline";
 import { recordFileSnapshot } from "./read-snapshot";
 
 export function createHashlineEditTool(getStore: () => InMemorySnapshotStore): ToolDefinition {
@@ -43,7 +39,7 @@ export function createHashlineEditTool(getStore: () => InMemorySnapshotStore): T
 				}
 
 				return parts.join("\n");
-			} catch (err) {
+			} catch (err: unknown) {
 				if (err instanceof MismatchError) {
 					return `Tag mismatch on ${err.path}: the file has changed since you last read it (expected #${err.expectedFileHash}, got #${err.actualFileHash}). Re-read the file and try again.`;
 				}

@@ -8,10 +8,7 @@
 		"esModuleInterop": true,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
-		"declaration": true,
-		"outDir": "dist",
-		"rootDir": "src",
-		"types": ["node"]
+		"types": ["bun-types"]
 	},
-	"include": ["src"]
+	"include": ["src", "tests"]
 }

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import {
 	createCtx,
 	recordSnapshot,
@@ -9,7 +9,7 @@ import {
 	formatDelete,
 	parseAndApply,
 } from "./helpers";
-import { computeFileHash } from "../src/core/format";
+import { computeFileHash } from "@oh-my-pi/hashline";
 
 // ═══════════════════════════════════════════════════════════════════
 // Baseline: simulate OpenCode built-in edit (exact-string match)
