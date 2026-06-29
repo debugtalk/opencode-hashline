@@ -2,6 +2,16 @@
 
 > 量化对比接入 `opencode-hashline` 插件与不接入时（使用 OpenCode 内置 `edit`/`write` 工具）在 Token 效率、漂移检测、恢复能力和安全性方面的差异。
 
+### 测试环境
+
+| 项目 | 值 |
+|------|-----|
+| 测试日期 | 2026-06-29 |
+| commit | `bac6ff7` |
+| Bun | 1.3.14 |
+| @oh-my-pi/hashline | npm dependency (vendored core removed) |
+| 测试命令 | `bun test tests/comparison.test.ts` |
+
 ## 测试方案
 
 ### 对比对象
