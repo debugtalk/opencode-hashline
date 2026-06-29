@@ -23,14 +23,14 @@ Single-package **OpenCode plugin** — thin adapter wrapping `@oh-my-pi/hashline
 | `src/store.ts` | Factory for `InMemorySnapshotStore` |
 | `src/prompt.d.ts` | Type declaration for `.md` imports from `@oh-my-pi/hashline` |
 | `tests/` | 9 test files — `bun:test`, no vitest |
-| `docs/` | `test-design.md`, `comparison-report.md`, `publish.md`, `cross-platform-plugins.md` |
+| `docs/` | `test-design.md`, `comparison-report.md`, `publish.md` |
 
 ## Key behaviors
 
 - **Overrides built-in `edit`** — registered as `edit` in hooks tool map; OpenCode custom tools take precedence over built-in.
 - **Tag-verified edits** — every edit needs `[path#TAG]` matching file's last-read snapshot. Stale/fabricated tags rejected.
-- **`SWAP.BLK N:` not supported** — tree-sitter block resolver requires `pi-natives` (Rust), not bundled. Use `SWAP N.=M:` line ranges.
-- **No 3-way merge in adapter** — returns "re-read and retry" on `MismatchError`. 3-way merge exists in upstream `@oh-my-pi/hashline` core but is not wired in the adapter.
+- **`SWAP.BLK N:` / `DEL.BLK N` / `INS.BLK.POST N:` not supported** — tree-sitter block resolution requires `@oh-my-pi/pi-natives` (N-API Rust addon), not bundled. Use explicit line ranges (`SWAP N.=M:`) instead. Impact: LLM must count closing lines itself, which it already does for most edits. A miscount is caught by tag verification → re-read → retry. Not worth ~30MB WASM dependency for marginal UX gain.
+- **3-way merge recovery** — handled by Patcher's built-in `Recovery` (auto-created, no wiring needed). External changes to unrelated lines are merged automatically. Only truly unrecoverable conflicts (anchor line gone, same line modified by both external and edit) throw `MismatchError` → adapter returns "re-read and retry".
 
 ## TypeScript quirks
 
@@ -41,7 +41,7 @@ Single-package **OpenCode plugin** — thin adapter wrapping `@oh-my-pi/hashline
 
 | Package | Role |
 |---------|------|
-| `@oh-my-pi/hashline` | Core patch engine (Bun-native, `Bun.file` / `Bun.hash.xxHash32`) |
+| `@oh-my-pi/hashline` | Core patch engine (Bun-native) |
 | `@opencode-ai/plugin` | Plugin SDK — `Plugin`, `tool()`, `ToolContext`, `Hooks` |
 
 ## Distribution
