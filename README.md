@@ -92,8 +92,7 @@ import { Patch, Patcher, NodeFilesystem, InMemorySnapshotStore } from "@oh-my-pi
 
 ## Limitations
 
-- **`SWAP.BLK N:` not supported** — tree-sitter block resolver not bundled (high effort for an adapter layer); use `SWAP N.=M:` line ranges
-- **`write` tool unchanged** — the built-in `write` is not overridden because `edit` already handles file creation via `REM`/`MV`/`INS.HEAD:` ops
+- **`SWAP.BLK N:` not supported** — tree-sitter block resolver not bundled; use `SWAP N.=M:` line ranges
 - **OpenCode only** — this npm package targets the OpenCode plugin runtime; see `docs/cross-platform-plugins.md` for other agents
 
 ## Docs
